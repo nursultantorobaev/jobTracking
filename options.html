@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker - Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group .help-text {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background: #5a6fd8;
+        }
+
+        .button.secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .button.secondary:hover {
+            background: #d5dbdb;
+        }
+
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .integration-method {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .integration-option {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .integration-option.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .integration-option h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .integration-option p {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        .integration-option input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50%;
+            border-top-color: #667eea;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Job Application Tracker</h1>
+            <p>Configure your job application tracking settings</p>
+        </div>
+
+        <div id="status" class="status hidden"></div>
+
+        <div class="section">
+            <h2>Integration Method</h2>
+            <div class="integration-method">
+                <div class="integration-option" data-method="appsscript">
+                    <input type="radio" name="integrationMethod" value="appsscript" id="appsscript" checked>
+                    <label for="appsscript">
+                        <h3>Google Apps Script</h3>
+                        <p>Easier setup, uses a web app URL</p>
+                    </label>
+                </div>
+                <div class="integration-option" data-method="oauth">
+                    <input type="radio" name="integrationMethod" value="oauth" id="oauth">
+                    <label for="oauth">
+                        <h3>OAuth (Coming Soon)</h3>
+                        <p>Direct API access, more secure</p>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="appsscript-settings">
+            <h2>Google Apps Script Settings</h2>
+            <div class="form-group">
+                <label for="appsScriptUrl">Apps Script Web App URL</label>
+                <input type="url" id="appsScriptUrl" placeholder="https://script.google.com/macros/s/...">
+                <div class="help-text">
+                    Get this URL by deploying your Apps Script as a web app. 
+                    <a href="#" id="setup-guide-link">View setup guide</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section hidden" id="oauth-settings">
+            <h2>OAuth Settings</h2>
+            <div class="form-group">
+                <label for="spreadsheetId">Google Sheets ID</label>
+                <input type="text" id="spreadsheetId" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms">
+                <div class="help-text">
+                    The ID from your Google Sheets URL
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="sheetName">Sheet Name</label>
+                <input type="text" id="sheetName" value="Job Applications">
+                <div class="help-text">
+                    The name of the sheet tab where applications will be logged
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>General Settings</h2>
+            <div class="form-group">
+                <label for="resumeVersion">Resume Version</label>
+                <input type="text" id="resumeVersion" value="v1.0" placeholder="v1.0">
+                <div class="help-text">
+                    Track which version of your resume you used for each application
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Enabled Job Sites</h2>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="linkedin" checked>
+                    <label for="linkedin">LinkedIn</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="indeed" checked>
+                    <label for="indeed">Indeed</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="glassdoor" checked>
+                    <label for="glassdoor">Glassdoor</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="greenhouse" checked>
+                    <label for="greenhouse">Greenhouse</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="lever" checked>
+                    <label for="lever">Lever</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="workday" checked>
+                    <label for="workday">Workday</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" class="button secondary" id="test-connection">Test Connection</button>
+            <button type="button" class="button secondary" id="reset-settings">Reset to Defaults</button>
+            <button type="button" class="button" id="save-settings">Save Settings</button>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker - Test Page</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .test-section h2 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+        .test-link {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 5px;
+        }
+        .test-link:hover {
+            background: #0056b3;
+        }
+        .instructions {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Job Application Tracker - Test Page</h1>
+    
+    <div class="instructions">
+        <h3>Testing Instructions</h3>
+        <p>This page provides test fixtures for the Job Application Tracker extension. Click on any of the test links below to simulate application confirmation pages from different job sites.</p>
+        <p><strong>Note:</strong> Make sure the extension is installed and configured before testing.</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test Fixtures</h2>
+        <p>Click on any link below to test the scraper for that job site:</p>
+        
+        <a href="fixtures/linkedin-confirmation.html" class="test-link">LinkedIn Confirmation</a>
+        <a href="fixtures/indeed-confirmation.html" class="test-link">Indeed Confirmation</a>
+        <a href="fixtures/glassdoor-confirmation.html" class="test-link">Glassdoor Confirmation</a>
+        <a href="fixtures/greenhouse-confirmation.html" class="test-link">Greenhouse Confirmation</a>
+        <a href="fixtures/lever-confirmation.html" class="test-link">Lever Confirmation</a>
+        <a href="fixtures/workday-confirmation.html" class="test-link">Workday Confirmation</a>
+        <a href="fixtures/various-confirmations.html" class="test-link">Various Confirmations (NEW)</a>
+    </div>
+    
+    <div class="test-section">
+        <h2>Expected Behavior</h2>
+        <ul>
+            <li>The extension should detect that you're on an application confirmation page</li>
+            <li>It should extract job data (company, role, location, etc.)</li>
+            <li>It should send the data to your configured Google Sheet</li>
+            <li>You should see a notification confirming the application was logged</li>
+            <li>The application should appear in the extension popup</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>Troubleshooting</h2>
+        <p>If the extension isn't working:</p>
+        <ul>
+            <li>Check that the extension is enabled in Chrome</li>
+            <li>Verify your Google Sheets configuration in the extension settings</li>
+            <li>Open Developer Tools (F12) and check the Console for error messages</li>
+            <li>Make sure you're on a supported job site domain</li>
+        </ul>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Submitted - LinkedIn</title>
+    <link rel="canonical" href="https://www.linkedin.com/jobs/view/1234567890">
+</head>
+<body>
+    <div class="jobs-unified-top-card">
+        <div class="jobs-unified-top-card__job-title">
+            Senior Software Engineer
+        </div>
+        <div class="jobs-unified-top-card__company-name">
+            <a href="/company/tech-corp">Tech Corp</a>
+        </div>
+        <div class="jobs-unified-top-card__bullet">
+            San Francisco, CA
+        </div>
+    </div>
+    
+    <div class="jobs-apply-success">
+        <h2>Application Submitted</h2>
+        <p>Thank you for applying to Senior Software Engineer at Tech Corp. Your application has been successfully submitted.</p>
+    </div>
+    
+    <div style="margin: 20px; padding: 20px; background: #f0f0f0; border-radius: 8px;">
+        <h3>Extension Test</h3>
+        <p>If the extension is working, you should see detection messages in the browser console (F12).</p>
+        <button onclick="testExtension()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">Test Extension Detection</button>
+        <div id="test-result" style="margin-top: 10px;"></div>
+    </div>
+    
+    <script>
+        function testExtension() {
+            const resultDiv = document.getElementById('test-result');
+            resultDiv.innerHTML = '<p>Testing extension detection...</p>';
+            
+            // Check if extension is loaded
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                resultDiv.innerHTML = '<p style="color: green;">✅ Chrome extension API is available</p>';
+                
+                // Try to send a test message
+                chrome.runtime.sendMessage({ type: 'TEST_MESSAGE' }, (response) => {
+                    if (response) {
+                        resultDiv.innerHTML += '<p style="color: green;">✅ Extension is responding to messages</p>';
+                    } else {
+                        resultDiv.innerHTML += '<p style="color: orange;">⚠️ Extension is not responding to messages</p>';
+                    }
+                });
+            } else {
+                resultDiv.innerHTML = '<p style="color: red;">❌ Chrome extension API is not available</p>';
+            }
+        }
+        
+        // Auto-test when page loads
+        window.addEventListener('load', () => {
+            setTimeout(testExtension, 1000);
+        });
+    </script>
+    
+    <script type="application/ld+json">
+    {
+        "@type": "JobPosting",
+        "title": "Senior Software Engineer",
+        "hiringOrganization": {
+            "name": "Tech Corp"
+        },
+        "jobLocation": {
+            "address": {
+                "addressLocality": "San Francisco",
+                "addressRegion": "CA"
+            }
+        },
+        "url": "https://www.linkedin.com/jobs/view/1234567890"
+    }
+    </script>
+</body>
+</html>
+
